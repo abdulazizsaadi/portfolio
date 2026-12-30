@@ -121,5 +121,57 @@ footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);color:v
   <p>للتواصل: <a href="mailto:abdulaziz.alsaadi@outlook.com" style="color:var(--acc)">abdulaziz.alsaadi@outlook.com</a></p>
 </footer>
 </main>
+<style>
+.hero{position:relative}
+.lang-btn{position:absolute;top:10px;inset-inline-end:0;font:inherit;font-size:15px;font-weight:500;line-height:1.4;padding:5px 16px;border-radius:8px;border:1.5px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer}
+.lang-btn:hover{background:var(--tag)}
+.lang-btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+</style>
+<script>
+(function(){
+var T={
+'مطور Unity ومهندس واقع افتراضي ومعزز (XR)':'Unity Developer & XR (VR/AR) Engineer',
+'خريج هندسة البرمجيات، أبني تجارب VR وAR تفاعلية، ولعبتي المنشورة على itch.io. أبحث عن فرصة كمطور Unity متقدم في المملكة العربية السعودية.':'Software engineering graduate building interactive VR and AR experiences, with a game published on itch.io. Looking for an advanced Unity developer role in Saudi Arabia.',
+'المشاريع':'Projects',
+'منشورة على itch.io':'Published on itch.io',
+'لعبة كاملة أنهيتها ونشرتها خلال برنامج تصميم وبرمجة الألعاب في أكاديمية طويق. من صفحتها تشاهد الصور وتحمّل اللعبة وتجربها.':'A complete game I finished and published during the Game Design and Programming program at Tuwaiq Academy. Visit its page to see screenshots, download it and play.',
+'حمّل اللعبة وشاهد الصور':'Download the game and see screenshots',
+'لعبة التحقيق بالواقع الافتراضي':'VR Investigation Game',
+'قيد التطوير':'In development',
+'آليات تفاعلية لجمع الأدلة داخل البيئة.':'Interactive mechanics for collecting evidence in the environment.',
+'مشغلات كاسيت صوتية يتفاعل معها اللاعب بيديه.':'Audio cassette players the player operates by hand.',
+'نهايات متعددة متفرعة حسب قرارات اللاعب.':'Multiple branching endings based on the player’s decisions.',
+'برامج الواقع المعزز (AR)':'Augmented Reality (AR) Apps',
+'برنامج تعليم الأطفال':'Kids Learning App',
+'بطاقات حروف عربية ثلاثية الأبعاد تظهر عند توجيه الكاميرا.':'3D Arabic letter cards that appear when you point the camera.',
+'وحدة لتعليم الحساب والأرقام: أرقام ثلاثية الأبعاد تظهر فوق البطاقات مع أزرار (+) و(−).':'A numbers and arithmetic module: 3D numbers appear above the cards, with (+) and (−) buttons.',
+'وحدة عن دورة حياة الفراشة: يرقة على زهرة مع زر إطعام وفراشة تظهر في المشهد.':'A butterfly life cycle module: a caterpillar on a flower with a feed button, and a butterfly that appears in the scene.',
+'برنامج العناية بالشجرة':'Tree Care App',
+'محاكاة تفاعلية لنمو النبات والعناية به.':'An interactive simulation of plant growth and care.',
+'دليل عناية بشجرة الليمون داخل التجربة، مع أدوات السقي والتقليم.':'An in-app lemon tree care guide, with watering and pruning tools.',
+'للتواصل:':'Contact:',
+'غرفة التحقيق من داخل اللعبة، فيها مكتب وكراسي وثريا وجهاز غرامافون':'In-game investigation room with a desk, chairs, a chandelier and a gramophone',
+'مشغّل الأسطوانة الصوتية (الغرامافون) الذي يتفاعل معه اللاعب بالأيدي':'The gramophone the player operates by hand',
+'السبورة التي تعطي اللاعب تعليمات التحقيق داخل الغرفة':'The board that gives the player investigation instructions',
+'مكتب التحقيق وطاولة الأدلة عند دخول الغرفة':'The investigation desk and evidence table at the room entrance',
+'بطاقات الأرقام من 0 إلى 5 بصور بحرية ملونة أمام الكاميرا':'Number cards from 0 to 5 with colorful sea creatures in front of the camera',
+'الرقم 1 يظهر بشكل ثلاثي الأبعاد فوق بطاقة القرش مع زري زائد وناقص':'A 3D number 1 above the shark card, with plus and minus buttons',
+'الرقم 8 يظهر بشكل ثلاثي الأبعاد فوق بطاقة الرقم 3':'A 3D number 8 above the number 3 card',
+'شجرة وفراشة وزهرة تظهر بالواقع المعزز فوق صورة مرج زهور':'A tree, a butterfly and a flower in AR above a picture of a flower meadow',
+'يرقة على زهرة الشجرة مع زر إطعام':'A caterpillar on the tree’s flower with a feed button',
+'مشهد Unity فيه شجرة ليمون في أصيص ودليل العناية بها وإبريق سقي ومقص':'Unity scene with a potted lemon tree, its care guide, a watering can and shears'
+};
+var root=document.documentElement,main=document.querySelector('main'),titleAr=document.title,titleEn='Abdulaziz Alsaadi | Unity & XR Developer';
+var texts=[],alts=[],w=document.createTreeWalker(main,4),n,k;
+while(n=w.nextNode()){k=n.nodeValue.trim();if(T[k])texts.push([n,n.nodeValue,n.nodeValue.replace(k,T[k])]);}
+main.querySelectorAll('img').forEach(function(i){if(T[i.alt])alts.push([i,i.alt,T[i.alt]]);});
+var b=document.createElement('button');b.type='button';b.className='lang-btn';
+function set(l){var en=l==='en',x=en?2:1;root.lang=en?'en':'ar';root.dir=en?'ltr':'rtl';document.title=en?titleEn:titleAr;texts.forEach(function(t){t[0].nodeValue=t[x];});alts.forEach(function(t){t[0].alt=t[x];});b.textContent=en?'العربية':'English';b.lang=en?'ar':'en';}
+b.onclick=function(){var l=root.lang==='en'?'ar':'en';set(l);try{localStorage.setItem('lang',l);}catch(e){}try{history.replaceState(null,'','?lang='+l);}catch(e){}};
+document.querySelector('.hero').prepend(b);
+var s=null;try{s=localStorage.getItem('lang');}catch(e){}
+set(new URLSearchParams(location.search).get('lang')||s||'ar');
+})();
+</script>
 </body>
 </html>
